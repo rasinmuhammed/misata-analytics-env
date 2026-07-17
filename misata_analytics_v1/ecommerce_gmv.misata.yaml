@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rasinmuhammed/misata/main/schema/misata.schema.json
+name: ecommerce-gmv-evalpack
+seed: 42
+generation_mode: anchored
+tables:
+  customers:
+    rows: 800
+    columns:
+      customer_id:
+        type: int
+        unique: true
+        nullable: false
+        min: 1
+        max: 99999
+        distribution: normal
+      email:
+        type: text
+        nullable: false
+        text_type: email
+      signup_date:
+        type: datetime
+        nullable: false
+        start: '2024-01-01'
+        end: '2024-12-31'
+  orders:
+    rows: 12000
+    columns:
+      order_id:
+        type: int
+        unique: true
+        nullable: false
+        min: 1
+        max: 9999999
+        distribution: normal
+      customer_id:
+        type: foreign_key
+        nullable: false
+      order_date:
+        type: datetime
+        nullable: false
+        start: '2025-01-01'
+        end: '2025-06-30'
+      category:
+        type: categorical
+        nullable: false
+        choices:
+        - Electronics
+        - Home
+        - Toys
+        - Grocery
+      gmv:
+        type: float
+        nullable: false
+        min: 5
+        max: 900
+        decimals: 2
+        distribution: normal
+      is_returned:
+        type: boolean
+        nullable: false
+relationships:
+- customers.customer_id → orders.customer_id
+outcome_curves:
+- table: orders
+  column: gmv
+  time_column: order_date
+  time_unit: month
+  pattern_type: seasonal
+  curve_points:
+  - date: '2025-01-01'
+    target_value: 400000.0
+  - date: '2025-02-01'
+    target_value: 425000.0
+  - date: '2025-03-01'
+    target_value: 450000.0
+  - date: '2025-04-01'
+    target_value: 475000.0
+  - date: '2025-05-01'
+    target_value: 500000.0
+  - date: '2025-06-01'
+    target_value: 525000.0
+group_shares:
+- table: orders
+  measure: gmv
+  group_column: category
+  shares:
+    Electronics: 0.4
+    Home: 0.25
+    Toys: 0.2
+    Grocery: 0.15
