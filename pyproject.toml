@@ -2,6 +2,7 @@
 name = "misata-analytics-v1"
 version = "0.1.0"
 description = "misata-analytics-v1 — SQL data-analyst tasks over freshly generated databases with certified exact-match rewards (no judge, no contamination: every answer is declared before the data exists and independently re-verified with DuckDB)."
+tags = ["sql", "data-analysis", "eval", "rl", "tool-use", "synthetic-data", "verifiable-rewards", "duckdb"]
 requires-python = ">=3.10"
 dependencies = [
     "verifiers",
